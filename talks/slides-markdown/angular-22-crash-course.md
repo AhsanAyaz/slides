@@ -741,8 +741,6 @@ We'll start with why they exist, before any code. Then we use them to build a st
 
 ## Why signals?
 
-<video src="assets/images/angular-22-crash-course/signal-graph.mp4" poster="assets/images/angular-22-crash-course/signal-graph-poster.png" data-autoplay loop muted playsinline style="height: 520px; border-radius: 14px;"></video>
-
 > Angular updates the screen when a **signal** that the template reads changes.
 
 - A plain property is just a variable. Nobody is told when it changes
@@ -767,8 +765,6 @@ A plain property is just a variable. You can change it all day, nobody gets told
 
 A signal is a value in a small box. When a component's template reads it, the signal remembers: this component depends on me. When you set a new value, Angular refreshes the components that read it. Not the whole app.
 
-Watch the pulse: I set `filter`, and only what reads `filter` lights up. `jobs` and `counts` stay dark, because nothing they read changed.
-
 To be precise, the unit is the component's template, not the single binding. Angular re-checks that whole template, and skips every component that didn't read the signal.
 
 That's the deal Angular makes with you now. You keep your state in signals, and Angular never has to guess what changed.
@@ -776,6 +772,21 @@ That's the deal Angular makes with you now. You keep your state in signals, and 
 *[CONFIRM]* If you watched the 2024 version of this course, I told you to use signals and never really said why. This is the why.
 
 *Let the animation play once if it's embedded here. Keep this slide around 60 seconds.*
+
+--
+
+## The signal graph
+
+<video src="assets/images/angular-22-crash-course/signal-graph.mp4" poster="assets/images/angular-22-crash-course/signal-graph-poster.png" data-autoplay loop muted playsinline style="height: 520px; border-radius: 14px;"></video>
+
+Note:
+Here's the job list as a graph. Two signals on the left: `filter` and `jobs`. Two computeds in the middle: `filtered` reads both, `counts` reads only `jobs`.
+
+Now I set `filter` to `'interview'`. The pulse goes to `filtered`, to the linked signal, to the effect that saves to localStorage, and to the `JobList` template. The list drops to two cards.
+
+`counts` doesn't re-run, because it never read `filter`.
+
+Change a signal. Angular updates the components that read it.
 
 --
 
