@@ -3,7 +3,7 @@ title: Angular 22 Crash Course
 date: 2026-12-15
 venue: YouTube
 tags: Angular, Signals, Signal Forms, YouTube
-description: A 90-minute Angular 22 crash course for developers new to Angular: components, templates, signals, inputs and outputs, routing, httpResource and Signal Forms, typed by hand while building a Job Tracker app.
+description: A 90-minute Angular 22 crash course for developers new to Angular: components, templates, signals, inputs and outputs, routing, httpResource and Signal Forms, with the teaching code typed by hand while building a Job Tracker app.
 -->
 
 > _"We're an Angular shop. You start on Monday."_
@@ -16,18 +16,20 @@ A lot of the Angular tutorials out there still teach the Angular of 2020.
 
 <!-- .element: class="fragment" -->
 
-**90 minutes. Angular 22. Every line typed by hand.**
+**90 minutes. Angular 22. Every line that teaches something, typed by hand.**
 
 <!-- .element: class="fragment" -->
 
 Note:
-Maybe you just got that message from a new team. Or there's an interview on Thursday and the take-home is in Angular.
+*Budget for Part 0 (hook to Whoami): 3 minutes.*
 
-Either way, you can already program. You know JavaScript, maybe you've shipped React, or Spring, or .NET. You just haven't touched Angular, and you don't have a week to learn it.
+Maybe a new team just sent you that. Or the interview take-home is in Angular.
 
-Here's the problem. Most of the Angular content out there still teaches the framework from four or five years ago. NgModules, `*ngIf`, constructor injection. It still runs, but it's not what `ng new` gives you today.
+You can already program. You just haven't touched Angular, and you don't have a week.
 
-So in the next 90 minutes we build one real app on Angular 22, and I type every line by hand, so you see exactly where each piece goes.
+And a lot of what's out there still teaches NgModules and `*ngIf`. It runs, but it's not what `ng new` gives you today.
+
+So we build one real app on Angular 22. The code that teaches something, I type by hand. Repeated markup, I paste, and I'll tell you when.
 
 *Under 40 seconds. Keep the energy up, this is the hook.*
 
@@ -52,15 +54,15 @@ So in the next 90 minutes we build one real app on Angular 22, and I type every 
 Note:
 *Flip to the finished app in the browser. Keep the window still, no fast scrolling.*
 
-This is what we're building. It's called Job Tracker, and if you're job hunting right now, it's actually useful.
+This is Job Tracker. If you're job hunting, it's actually useful.
 
-Eight applications, as cards. Up here, a count per status. I click Interview, and the list drops to the two interviews. I type Bluefern in the search box, and it's down to one card.
+Eight applications, and a count per status. I click Interview, two cards. I type Bluefern, one card.
 
-I click the company name, and I'm on a detail page for that application. Back to the list. I change a status right on the card, and it saves to the API.
+I click the company, and I'm on its detail page. Back to the list, I change a status, and it saves to the API.
 
-And here's the form. If I hit Save with nothing filled in, it tells me exactly what's missing. Fill it in properly, save, and the new application is in the list.
+And the form. Save with nothing filled in, and it tells me what's missing. Fill it in, save, and it's in the list.
 
-That covers components, templates, signals, component communication, routing, an HTTP API, and forms. Those are the things you need on day one at an Angular job.
+Components, signals, routing, an HTTP API, and forms. The day-one things at an Angular job.
 
 *Flip back to the slides.*
 
@@ -76,9 +78,9 @@ That covers components, templates, signals, component communication, routing, an
 Note:
 I'm Ahsan, and this is the Angular 22 crash course.
 
-Everything you see in this video is stable Angular 22.3 API. Nothing experimental, nothing in developer preview. If it's on screen, you can use it at work tomorrow.
+Everything here is stable Angular 22.3. Nothing experimental, nothing in developer preview.
 
-The chapters are in the description, so you can jump around. But if you're new to Angular, go in order. Each Part builds on the one before.
+Chapters are in the description. If you're new to Angular, go in order.
 
 *Under 20 seconds.*
 
@@ -104,15 +106,13 @@ The chapters are in the description, so you can jump around. But if you're new t
 <!-- .element: class="fragment" -->
 
 Note:
-This video is for people who can already code. I won't explain what a function or a class is. If you've written JavaScript, TypeScript, Java, or C#, you'll be fine.
+This is for people who can already code. If you've written JavaScript, TypeScript, Java, or C#, you'll be fine.
 
-You're either new to Angular, or the Angular you know is a few versions old. And you probably need it soon.
+Many of you will land in a codebase older than this video. So each Part ends with a slide showing the old way of writing the same thing, so you recognize it at work. We don't type any of it.
 
-Many of you will land in a codebase that's older than this video. So at the end of each Part I'll show you a slide with the old way of writing the same thing, so you recognize it when you see it at work. We won't type any of that. We just look at it for twenty seconds.
+You need Node.js: 22.22.3 or later on the 22 line, 24.15 or later on 24, or 26 and up. Check with `node --version`. Plus Git and an editor, I'm using VS Code.
 
-What you need installed: Node.js, version 22.22.3 or later on the 22 line, 24.15 or later on the 24 line, or 26 and up. Check with `node --version`. Plus Git and an editor. I'm using VS Code.
-
-The repository is in the description. You clone it, switch to the `start` branch, and build along with me. Every Part ends on a git tag, `part-1` to `part-7`. If something breaks or you fall behind, `git checkout` the tag for the Part you're on and keep going.
+The repository is in the description. Clone it, switch to the `start` branch, and build along. Every Part ends on a git tag, `part-1` to `part-7`. Fall behind, check out the tag and keep going.
 
 ---
 
@@ -716,11 +716,11 @@ So how do you tell Angular that something changed, without waiting for a click? 
 </div>
 
 Note:
-On the left, the same list the way a lot of existing apps write it. `*ngFor` and `*ngIf` with an asterisk, as attributes on the element. They need `NgFor` and `NgIf`, or the whole `CommonModule`, in the imports. They're deprecated, not removed, so you'll see them for years.
+On top, the same list in a lot of existing apps: `*ngFor` and `*ngIf`, which need `CommonModule` or their own imports. Deprecated, not removed, so you'll see them for years.
 
-On the right, what we just typed. Built into the template syntax, nothing to import.
+Below, what we typed, built into the template.
 
-And the file names. `user.component.ts` with `class UserComponent` is the old convention. Today it's `user.ts` and `class User`. Both compile. Only one is what the CLI generates.
+And `user.component.ts` with `class UserComponent` is the old file naming. Today it's `user.ts`, `class User`.
 
 *20 seconds. Don't type any of this.*
 
@@ -751,7 +751,7 @@ We'll start with why they exist, before any code. Then we use them to build a st
 - A signal is a value that keeps a list of who read it
 <!-- .element: class="fragment" -->
 
-- Set it, and Angular updates exactly the parts of the page that read it. Nothing else
+- Set it, and Angular updates the components that read it. The rest of the app is left alone
 <!-- .element: class="fragment" -->
 
 Note:
@@ -765,11 +765,13 @@ Angular updates the screen when a signal that the template reads changes.
 
 A plain property is just a variable. You can change it all day, nobody gets told.
 
-A signal is a value in a small box. When your template reads it, the signal remembers: this template depends on me. When you set a new value, the signal tells everything that read it. And Angular re-renders exactly those parts. Not the whole page. Not every component.
+A signal is a value in a small box. When a component's template reads it, the signal remembers: this component depends on me. When you set a new value, Angular refreshes the components that read it. Not the whole app.
+
+To be precise, the unit is the component's template, not the single binding. Angular re-checks that whole template, and skips every component that didn't read the signal.
 
 That's the deal Angular makes with you now. You keep your state in signals, and Angular never has to guess what changed.
 
-If you watched the 2024 version of this course, I told you to use signals and never really said why. This is the why.
+*[CONFIRM]* If you watched the 2024 version of this course, I told you to use signals and never really said why. This is the why.
 
 *Let the animation play once if it's embedded here. Keep this slide around 60 seconds.*
 
@@ -864,15 +866,13 @@ function savedFilter(): StatusFilter {
 <small>An effect runs once, then again every time a signal it read changes. Use it to talk to the outside world, not to set other signals.</small>
 
 Note:
-Sometimes you don't want a value. You want something to happen. Like saving the filter to `localStorage` every time it changes, so it survives a reload.
+Sometimes you don't want a value, you want something to happen. Like saving the filter to `localStorage` whenever it changes.
 
-That's `effect`. It runs once, records what it read, here `this.filter()`, and runs again whenever that changes.
+That's `effect`. It runs once, records what it read, here `this.filter()`, and runs again when that changes. It's a private class field, because effects must be created inside a component or service.
 
-We keep it as a class field, called `saveFilter`. Effects need to be created inside a component or a service, and a field initializer counts. It's private, because nobody else needs to touch it.
+On start, `savedFilter()` reads the value back, and only accepts a known filter. Never trust `localStorage`.
 
-On the way back in, `savedFilter()` reads `localStorage` when the component starts. And it doesn't trust what it finds. It checks the value against our list of known filters, and falls back to `all`. Never trust `localStorage`. Anyone can type anything into it.
-
-One rule of thumb: effects are for the outside world. `localStorage`, logging, a third-party chart. If you find yourself setting a signal inside an effect, you almost always wanted a `computed`.
+Rule of thumb: effects talk to the outside world. If you're setting a signal inside one, you wanted a `computed`.
 
 --
 
@@ -936,7 +936,7 @@ And here's where it all meets. The filter buttons.
 
 One button per value in `filters`: all, applied, interview, offer, rejected. The Tailwind `capitalize` class makes them look like All, Applied, and so on.
 
-`[class.btn-active]` reads `filter()`. That read is the subscription. So when the filter changes, these buttons update, and nothing else that didn't read the filter.
+`[class.btn-active]` reads `filter()`. That read is the subscription. So when the filter changes, Angular re-checks this component's template, and leaves components that never read the filter alone.
 
 `(click)` calls `filter.set(value)`. That's it. No manual refresh, no change detector, no subscription to clean up.
 
@@ -1065,13 +1065,9 @@ readonly filtered = computed(() => {
 </div>
 
 Note:
-In older apps you'll see state handled one of two ways.
+Older apps keep state in plain fields, which update because zone.js re-checks everything after every event. Or in RxJS: a `BehaviorSubject`, `combineLatest`, and the `async` pipe.
 
-Plain fields, like ours before this Part. That worked because zone.js re-checked the whole app after every click and every HTTP response. Your app at work might still have zone.js, and then plain fields do update. Ours doesn't.
-
-Or RxJS: a `BehaviorSubject` for the state, `combineLatest` and `map` for the derived value, and the `async` pipe in the template. It works, it's powerful, and it's a lot of ceremony for "filter a list".
-
-On the right, the same thing with signals. RxJS is still great for streams of events. For state, use signals.
+Both work. Below, the same filter with signals. RxJS is still great for streams of events. For state, use signals.
 
 *20 seconds.*
 
@@ -1084,11 +1080,9 @@ On the right, the same thing with signals. RxJS is still great for streams of ev
 Note:
 *Budget for Part 4: 10 minutes.*
 
-Part four. Our job list template is getting long. Time to split it into components that talk to each other.
+Part four. Our list template is getting long, so we split it into components that talk to each other.
 
-Three ways to talk. A parent passes data down with an input. A child sends events up with an output. And for two-way binding, there's a model.
-
-We'll pull out a job card, a search box, and the stats bar.
+Data goes down with an input. Events come up with an output. And two-way binding uses a model.
 
 --
 
@@ -1114,13 +1108,11 @@ export class JobCard {}
 <small>`--style=none`: no CSS file, Tailwind covers it. `--skip-tests`: the repository already has the specs.</small>
 
 Note:
-From here on, we let the CLI create components. `ng generate component`, then a name, and it writes the folder, the class, the selector, and the template file.
+From here on, the CLI creates our components. `ng generate component` and a name.
 
-The flags: `--style=none` means no CSS file, because Tailwind handles styling. `--skip-tests` skips the spec file, because the repository already has the tests for every Part. And `--inline-template` puts the template inside the TypeScript file. Good for small components like the search box.
+`--style=none` skips the CSS file, Tailwind covers it. `--skip-tests` skips the spec, the repository has them. `--inline-template` keeps the template in the TypeScript file.
 
-Look at what it generates. `JobCard`, selector `app-job-card`, empty `imports`, and no `standalone`, no `changeDetection`. Exactly what we've been writing by hand.
-
-You'll also see `ng g c` as the short form. Same thing.
+And look at the output: no `standalone`, no `changeDetection`. Exactly what we've been writing by hand.
 
 --
 
@@ -1154,11 +1146,11 @@ Here's the card's public API, four lines.
 
 `input.required<Job>()`: the parent must pass a job, or the build fails. `input(false)`: optional, with a default.
 
-And inputs are signals. Read-only signals. So in the card's template, it's `job().company`, with the parentheses. Everything you learned in Part 3 applies.
+Inputs are read-only signals, so in the template it's `job().company`, with parentheses.
 
-`output<JobStatus>()` is an event the card can fire, carrying a status. `output<void>()` carries nothing, it just says "I was picked".
+`output<JobStatus>()` is an event that carries a status. `output<void>()` just says "I was picked".
 
-Notice the card owns nothing. It doesn't hold the list, it doesn't change any job. It shows a job and reports what the user did. The list decides what happens.
+The card owns nothing. It shows a job and reports what the user did.
 
 --
 
@@ -1189,15 +1181,11 @@ Notice the card owns nothing. It doesn't hold the list, it doesn't change any jo
 <small>Child template on top, parent template below. `$event` is whatever the child emitted.</small>
 
 Note:
-On top, inside the card. A status dropdown.
+On top, inside the card: a status dropdown.
 
-`#select` is a template reference variable. It gives me the DOM element by name, right in the template. On change, I emit `statuses[select.selectedIndex]`.
+`#select` is a template reference variable, the DOM element by name. On change, I emit `statuses[select.selectedIndex]`. Why not `select.value`? It's typed as a plain `string`, and the output wants a `JobStatus`. The index gives me a real one, no cast.
 
-Why the index and not `select.value`? Because `select.value` is typed as a plain `string`, and our output wants a `JobStatus`. The options are in the same order as `statuses`, so the index gives me a real `JobStatus` with no cast.
-
-Below, the parent. Same square brackets for inputs, same round brackets for outputs, as on any HTML element. Your components feel exactly like built-in elements.
-
-`$event` is whatever the child emitted. Here, the new status, and the parent calls `updateStatus` with it.
+Below, the parent. Square brackets for inputs, round brackets for outputs, like any HTML element. `$event` is what the child emitted.
 
 --
 
@@ -1224,11 +1212,11 @@ updateStatus(id: string, status: JobStatus): void {
 <small>`update` gets the old array and returns a new one. New array, new job object: the signal knows it changed.</small>
 
 Note:
-In the list. `updateStatus` uses `update` on the `jobs` signal. It gets the old array and returns a new one, with a copy of the changed job.
+In the list, `updateStatus` calls `update` on `jobs`: old array in, new array out, with a copy of the changed job.
 
-Don't mutate the job in place. A signal compares the old and new value, and if it's the same array, it assumes nothing changed. New array, new object, and everything that reads `jobs` updates. Including `counts`.
+Don't mutate the job in place. If the signal gets the same array back, it assumes nothing changed.
 
-And `filtered` now also reads a `query` signal. That's for the search box, next slide.
+And `filtered` now reads a `query` signal too. That's for the search box.
 
 --
 
@@ -1264,15 +1252,11 @@ export class SearchBox {
 <small>`[( )]` is "banana in a box": an input and an output in one. `query.set()` in the child writes to the parent's signal.</small>
 
 Note:
-Sometimes the child should be able to change the parent's value directly. A search box is the classic case.
+A search box should be able to change the parent's value directly. That's `model()`: an input you can also write to.
 
-That's `model()`. It's an input you can also write to. Here, `model('')`, an empty string by default.
+In the child, `[value]` shows the query, and every keystroke calls `query.set`.
 
-In the child, `[value]` shows the current query, and on every keystroke `query.set(search.value)` writes it.
-
-In the parent, `[(query)]="query"`. Square and round brackets together. People call it banana in a box. It binds the parent's `query` signal both ways. The child sets it, the parent's `filtered` recomputes, the list updates.
-
-No forms module, no extra wiring. One line in the child, one in the parent.
+In the parent, `[(query)]="query"`, brackets and parentheses together. The child sets it, `filtered` recomputes, the list updates. No forms module needed.
 
 --
 
@@ -1324,9 +1308,9 @@ Back to the list, and the card goes where the article was.
 
 *In the browser, click All first, so every card is visible. Then change Northwind Robotics from applied to interview.*
 
-The badge changes, and the stats row goes from 3 applied to 2, and 2 interviews to 3. One signal update, everything that reads it follows.
+The badge changes, and the counts go from 3 applied to 2, and 2 interviews to 3. One signal update, and both follow.
 
-You'll notice that clicking the dropdown also highlights the card. The click bubbles up to the card, which emits `picked`. I'm leaving it, it's harmless here, but now you know why it happens.
+Clicking the dropdown also highlights the card, because the click bubbles up and emits `picked`. It's harmless, so I'm leaving it.
 
 Now the search box.
 
@@ -1337,9 +1321,9 @@ Now the search box.
 
 *Type "blue" in the search box.*
 
-One card, Bluefern. Clear it, all eight. Type "frontend", and you get every role with frontend in it.
+One card, Bluefern. Clear it, all eight.
 
-The stats bar is the same pattern as the card, an `input.required`, so I'm pasting this one.
+The stats bar is the same `input.required` pattern as the card, so I'm pasting it.
 
 17. *Paste the whole `stats-bar.ts` from the Part 4 snippet in `snippets/` over the generated file.*
 18. *In `job-list.html`, delete the inline stats markup and type `<app-stats-bar [counts]="counts()" />`. In `job-list.ts`, delete `protected readonly statuses = JOB_STATUSES;`, type the `StatsBar` import and make it `imports: [JobCard, SearchBox, StatsBar],`.*
@@ -1386,11 +1370,11 @@ readonly query = model('');
 </div>
 
 Note:
-The decorator versions. `@Input()` on a property, `@Output()` with an `EventEmitter`. And for two-way binding, an input plus an output with the same name and `Change` on the end.
+Decorator inputs and outputs: `@Input()`, `@Output()` with an `EventEmitter`, and for two-way binding an input plus a matching `Change` output.
 
-They still work, and most existing Angular code is written this way. The big difference: a decorator input is a plain property, not a signal, so a `computed` can't track it. Old code reaches for `ngOnChanges` or setters instead.
+Most existing code looks like this. The catch: a decorator input isn't a signal, so a `computed` can't track it.
 
-On the right, what we just wrote. Same template syntax for the parent. Only the child changes.
+The parent template doesn't change at all.
 
 *20 seconds.*
 
@@ -1660,11 +1644,11 @@ export class JobDetail {
 </div>
 
 Note:
-The classic way to read a route parameter. Inject `ActivatedRoute`, and in `ngOnInit` read `snapshot.paramMap.get('id')`.
+The classic way: inject `ActivatedRoute` and read `snapshot.paramMap` in `ngOnInit`.
 
-It works, with one trap. A snapshot is read once. If the user goes from `/jobs/2` to `/jobs/3`, Angular reuses the same component, `ngOnInit` doesn't run again, and the page keeps showing job 2. That's why old code often subscribes to `paramMap` instead.
+The trap: a snapshot is read once. Go from job 2 to job 3, Angular reuses the component, and you still see job 2. That's why old code subscribes to `paramMap`.
 
-With input binding, the id is an input, the lookup is a `computed`, and a new URL just flows through.
+With input binding, a new URL just flows through.
 
 *20 seconds.*
 
@@ -1968,8 +1952,6 @@ The red alert. Could not reach the API. No crash, no blank page, no cryptic erro
 
 ## ⚠️ You will see this in old code
 
-<!-- .slide: style="font-size: 0.76em;" -->
-
 <div style="display:flex;flex-direction:column;gap:0.4rem;text-align:left">
 <div style="border-left:4px solid #EA4335;padding-left:1rem">
 
@@ -1979,7 +1961,6 @@ The red alert. Could not reach the API. No crash, no blank page, no cryptic erro
 @Injectable({ providedIn: 'root' })
 export class JobsService {
   constructor(private http: HttpClient) {}
-
   getJobs() {
     return this.http.get<Job[]>(`${API_URL}/jobs`);
   }
@@ -1987,9 +1968,7 @@ export class JobsService {
 
 export class JobListComponent implements OnInit {
   jobs: Job[] = [];
-
   constructor(private jobsService: JobsService) {}
-
   ngOnInit() {
     this.jobsService.getJobs().subscribe((jobs) => (this.jobs = jobs));
   }
@@ -2009,27 +1988,15 @@ export class JobsApi {
   readonly jobs = httpResource<Job[]>(() => `${API_URL}/jobs`, { defaultValue: [] });
   // ...
 }
-
-export class JobList {
-  protected readonly api = inject(JobsApi);
-  readonly jobs = this.api.jobs.value;
-  // ...
-}
 ```
 
 </div>
 </div>
 
 Note:
-This one you'll see everywhere.
+You'll see this everywhere. `@Injectable` with `providedIn: 'root'`, which `@Service()` is short for. The service arrives through the constructor. And `subscribe` in `ngOnInit` writes into a plain field, with no loading or error state unless you add them by hand.
 
-`@Injectable` with `providedIn: 'root'`. That's what `@Service()` is short for, and it's what older CLI versions generate.
-
-Constructor injection: the service as a constructor parameter. `inject()` does the same thing as a field, and works in places a constructor can't.
-
-And `subscribe` in `ngOnInit`, writing into a plain field. No loading state, no error state, unless you add them by hand. And in an app without zone.js, that plain field wouldn't even update the screen.
-
-On the right, a resource gives you value, loading and error as signals from one line.
+Below, one resource gives you all three as signals.
 
 *20 seconds.*
 
@@ -2262,9 +2229,9 @@ jobForm = this.fb.group({
 ```html
 <form [formGroup]="jobForm" (ngSubmit)="onSubmit()">
   <input formControlName="company" />
-  @if (jobForm.controls.company.touched && jobForm.controls.company.invalid) {
-    <span>Company is required</span>
-  }
+  <span *ngIf="jobForm.controls.company.touched && jobForm.controls.company.invalid">
+    Company is required
+  </span>
 </form>
 ```
 
@@ -2290,13 +2257,11 @@ readonly jobForm = form(this.model, (path) => {
 </div>
 
 Note:
-Reactive forms. This is what most Angular apps at work use today, and they're not going anywhere soon.
+Reactive forms, which most Angular apps at work use today: `FormBuilder`, a control per field, `Validators`, and `formControlName` in the template.
 
-A `FormGroup` built with `FormBuilder`, a control per field, `Validators` for the rules. In the template, `[formGroup]` and `formControlName`, which need `ReactiveFormsModule` in the imports.
+The difference: there the form owns the data. In Signal Forms, your signal owns the data, and the form adds rules on top.
 
-The big difference: in reactive forms, the form owns the data, and you read it back out with `.value`, or `valueChanges`, which is an Observable. In Signal Forms, your signal owns the data, and the form is a view over it with rules attached.
-
-If you know one, the other makes sense quickly. Same concepts, touched, invalid, errors. Different shape.
+Same ideas, touched, invalid, errors. Different shape.
 
 *20 seconds.*
 
@@ -2312,7 +2277,6 @@ If you know one, the other makes sense quickly. Same concepts, touched, invalid,
 | Loop, condition | `@for (x of xs; track x.id)`, `@if`, `@empty` | `*ngFor`, `*ngIf` |
 | State | `signal()`, `.set()`, `.update()` | plain fields + zone.js, `BehaviorSubject` |
 | Derived state | `computed()`, `linkedSignal()` | getters, `combineLatest` |
-| Side effect | `effect()` | `subscribe`, `ngOnChanges` |
 | Parent to child, child to parent | `input()`, `output()`, `model()` | `@Input()`, `@Output()` + `EventEmitter` |
 | Route parameter | `withComponentInputBinding()` + `input()` | `ActivatedRoute` snapshot |
 | Shared service | `@Service()` + `inject()` | `@Injectable({ providedIn: 'root' })`, constructor |
@@ -2351,7 +2315,7 @@ Testing. Every Part in the repository has unit tests, and there's one end-to-end
 
 Custom directives and pipes, server-side rendering, deployment, animations, Angular Material. All good, none of it day-one. The docs at angular.dev cover each one well, so learn them when a project needs them.
 
-If you want to go deeper on signals, I have full videos on `linkedSignal`, on `httpResource`, and on Signal Forms on this channel.
+*[CONFIRM]* If you want to go deeper on signals, I have full videos on `linkedSignal`, on `httpResource`, and on Signal Forms on this channel.
 
 And if you want all of it in one place, I wrote a book on it, Mastering Angular Signals, link in the description.
 
@@ -2378,7 +2342,7 @@ Here's the thing. Ask an AI assistant with no Angular context to add a feature, 
 
 So in the next one, we take this same Job Tracker app and build a new feature with an agent that has the Angular MCP server and the official Angular skills. And then we review its code against everything you learned today.
 
-It's out one week after this one.
+*[CONFIRM]* It's out one week after this one.
 
 ---
 
@@ -2389,7 +2353,7 @@ It's out one week after this one.
 <div style="font-size:1.2em;text-align:center;margin-top:2rem;line-height:1.8">
 
 Change a **signal**.<br/>
-Angular updates **only what reads it**.
+Angular updates **the components that read it**.
 
 <br/>
 
@@ -2403,7 +2367,7 @@ If you forget everything else from this video, keep this.
 
 *Slowly.*
 
-Change a signal. Angular updates only what reads it.
+Change a signal. Angular updates the components that read it.
 
 Inputs are signals. `model` is a signal. The route id arrived as a signal. `httpResource` gave us signals. The form was a signal plus a schema.
 
