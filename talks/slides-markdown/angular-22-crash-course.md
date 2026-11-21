@@ -52,6 +52,8 @@ So we build one real app on Angular 22. The code that teaches something, I type 
 <small>Job Tracker. Angular 22.3, Tailwind CSS, daisyUI, json-server.</small>
 
 Note:
+*Reset first: git restore db.json, and clear the job-tracker.filter key in localStorage (or use a fresh browser profile).*
+
 *Flip to the finished app in the browser. Keep the window still, no fast scrolling.*
 
 This is Job Tracker. If you're job hunting, it's actually useful.
@@ -101,7 +103,7 @@ Chapters are in the description. If you're new to Angular, go in order.
 
 <!-- .element: class="fragment" -->
 
-<small>Fell behind? Every Part ends on a git tag: `git checkout part-3`</small>
+<small>Fell behind? Every Part ends on a git tag: `git restore --source=part-3 -- src`</small>
 
 <!-- .element: class="fragment" -->
 
@@ -112,7 +114,7 @@ Many of you will land in a codebase older than this video. So each Part ends wit
 
 You need Node.js: 22.22.3 or later on the 22 line, 24.15 or later on 24, or 26 and up. Check with `node --version`. Plus Git and an editor, I'm using VS Code.
 
-The repository is in the description. Clone it, switch to the `start` branch, and build along. Every Part ends on a git tag, `part-1` to `part-7`. Fall behind, check out the tag and keep going.
+The repository is in the description. Clone it, switch to the `start` branch, and build along. Every Part ends on a git tag, `part-1` to `part-7`. Fall behind, and from the repository root, on your own branch, run `git restore --source=part-N -- src`. It replaces the `src` folder with the finished state of Part N and keeps you on your branch, with `snippets/` still there. Your own changes in `src` are overwritten, so commit first if you want to keep them. If you have an AI coding agent open in the repository, you can also just tell it "run step N".
 
 ---
 
@@ -168,7 +170,7 @@ npx @angular/cli@22.3 new angular-22-in-90
 <!-- .element: class="fragment" -->
 
 Note:
-One command. `npx` runs the Angular CLI without installing it globally, and the `@22.3` pins the version, so you get exactly what I get.
+One command. `npx` runs the Angular CLI without installing it globally, and the `@22.3` means you get the same CLI version I use. The course repository pins the framework version exactly, so your app runs the same Angular as mine.
 
 The name goes in as an argument, so the CLI skips asking for it. Then three questions.
 
@@ -311,6 +313,8 @@ How do you give it a reason? That's Part 3, and it's the most important part of 
 <!-- .element: class="fragment" -->
 
 Note:
+*Reset first: git restore db.json, and clear the job-tracker.filter key in localStorage (or use a fresh browser profile).*
+
 *Cut to the terminal. Check that the prompt and the window title show no personal data.*
 
 1. *In a scratch folder, run `npx @angular/cli@22.3 new angular-22-in-90`.*
@@ -771,7 +775,7 @@ That's the deal Angular makes with you now. You keep your state in signals, and 
 
 *[CONFIRM]* If you watched the 2024 version of this course, I told you to use signals and never really said why. This is the why.
 
-*Let the animation play once if it's embedded here. Keep this slide around 60 seconds.*
+*The animation is on the next slide. Keep this slide around 60 seconds.*
 
 --
 
@@ -1102,9 +1106,9 @@ Data goes down with an input. Events come up with an output. And two-way binding
 ## Let the CLI write the boilerplate
 
 ```bash
-ng generate component job-card --style=none --skip-tests
-ng generate component search-box --inline-template --style=none --skip-tests
-ng generate component stats-bar --inline-template --style=none --skip-tests
+npx ng generate component job-card --style=none --skip-tests
+npx ng generate component search-box --inline-template --style=none --skip-tests
+npx ng generate component stats-bar --inline-template --style=none --skip-tests
 ```
 
 ```typescript
@@ -1118,12 +1122,12 @@ import { Component } from '@angular/core';
 export class JobCard {}
 ```
 
-<small>`--style=none`: no CSS file, Tailwind covers it. `--skip-tests`: the repository already has the specs.</small>
+<small>`--style=none`: no CSS file, Tailwind covers it. `--skip-tests`: the specs are on `main` and come with the restore command.</small>
 
 Note:
-From here on, the CLI creates our components. `ng generate component` and a name.
+From here on, the CLI creates our components. `npx ng generate component` and a name.
 
-`--style=none` skips the CSS file, Tailwind covers it. `--skip-tests` skips the spec, the repository has them. `--inline-template` keeps the template in the TypeScript file.
+`--style=none` skips the CSS file, Tailwind covers it. `--skip-tests` skips the spec: the specs are on `main`, and they come with the restore command. `--inline-template` keeps the template in the TypeScript file.
 
 And look at the output: no `standalone`, no `changeDetection`. Exactly what we've been writing by hand.
 
@@ -1277,7 +1281,7 @@ In the parent, `[(query)]="query"`, brackets and parentheses together. The child
 
 <small>Cut to terminal, then editor. What viewers see:</small>
 
-1. Three `ng generate component` commands
+1. Three `npx ng generate component` commands
 <!-- .element: class="fragment" -->
 
 2. The card markup moves into `JobCard`: `job` becomes `job()`, a status dropdown replaces Log
@@ -1295,9 +1299,9 @@ In the parent, `[(query)]="query"`, brackets and parentheses together. The child
 Note:
 *Cut to the terminal, in the project root.*
 
-1. *Run `ng generate component job-card --style=none --skip-tests`.*
-2. *Run `ng generate component search-box --inline-template --style=none --skip-tests`.*
-3. *Run `ng generate component stats-bar --inline-template --style=none --skip-tests`.*
+1. *Run `npx ng generate component job-card --style=none --skip-tests`.*
+2. *Run `npx ng generate component search-box --inline-template --style=none --skip-tests`.*
+3. *Run `npx ng generate component stats-bar --inline-template --style=none --skip-tests`.*
 
 *Switch to the editor. Open `src/app/job-card/job-card.ts`.*
 
@@ -1305,6 +1309,9 @@ The card first.
 
 4. *Add `input, output` to the generated import: `import { Component, input, output } from '@angular/core';`. Type `import { JOB_STATUSES, Job, JobStatus } from '../job';`.*
 5. *Cut the `DatePipe` import and the `statusClass` map out of `job-list.ts` and paste them into `job-card.ts`. Change `imports: []` to `imports: [DatePipe],`.*
+
+The build is red now, and it stays red until step 12, while the card is half moved. That's expected, so keep going.
+
 6. *In the class, type `readonly job = input.required<Job>();`, `readonly highlighted = input(false);`, `readonly statusChange = output<JobStatus>();`, `readonly picked = output<void>();`, and `protected readonly statuses = JOB_STATUSES;` above the pasted `statusClass`.*
 
 Now the markup.
@@ -1564,8 +1571,8 @@ And the Back link sits outside the `@if`, so it's there either way.
 Note:
 *Cut to the terminal, in the project root.*
 
-1. *Run `ng generate component pages/job-detail --style=none --skip-tests`.*
-2. *Run `ng generate component pages/job-add --style=none --skip-tests`.*
+1. *Run `npx ng generate component pages/job-detail --style=none --skip-tests`.*
+2. *Run `npx ng generate component pages/job-add --style=none --skip-tests`.*
 
 *Switch to the editor.*
 
@@ -1683,7 +1690,7 @@ We'll write one service that talks to the API. Every component that needs jobs a
 ## A service is one shared class
 
 ```bash
-ng generate service jobs-api
+npx ng generate service jobs-api
 ```
 
 ```typescript
@@ -1702,7 +1709,7 @@ protected readonly api = inject(JobsApi);
 Note:
 A service in Angular is just a class that isn't a component. No template. It holds data or logic that several components share.
 
-`ng generate service jobs-api` writes this. Look at the decorator: `@Service()`. That's what the CLI generates today, and it's the short form of what you'll see in older code. It means: make one instance of this class for the whole app, and create it the first time someone asks.
+`npx ng generate service jobs-api` writes this. Look at the decorator: `@Service()`. That's what the CLI generates today, and it's the short form of what you'll see in older code. It means: make one instance of this class for the whole app, and create it the first time someone asks.
 
 And asking is `inject()`. One line, as a class field: `inject(JobsApi)`. Angular finds or creates the instance and hands it over. That's dependency injection, and it's how every Angular app shares things. The HTTP client, the router, your own services.
 
@@ -1883,7 +1890,7 @@ Here `isLoading()` is fine, because this resource never reloads.
 
 <small>Cut to terminal, then editor. What viewers see:</small>
 
-1. `ng generate service jobs-api`, then `jobs`, `job()`, `add()`, `updateStatus()`
+1. `npx ng generate service jobs-api`, then `jobs`, `job()`, `add()`, `updateStatus()`
 <!-- .element: class="fragment" -->
 
 2. The list loads from `GET /jobs`. Change a status: `PATCH`, then `GET`, and the list stays on screen
@@ -1899,9 +1906,11 @@ Here `isLoading()` is fine, because this resource never reloads.
 <!-- .element: class="fragment" -->
 
 Note:
+*Reset first: git restore db.json, and clear the job-tracker.filter key in localStorage (or use a fresh browser profile).*
+
 *Cut to the terminal, in the project root. `npm start` is running in another tab.*
 
-1. *Run `ng generate service jobs-api`.*
+1. *Run `npx ng generate service jobs-api`.*
 
 *Switch to the editor. Open `src/app/jobs-api.ts`.*
 
@@ -1913,6 +1922,8 @@ Note:
 That's the whole service. Now the list uses it.
 
 6. *Open `src/app/pages/job-list/job-list.ts`. Add `inject` to the core import. Change the job import to `import { JOB_STATUSES, JobStatus, StatusFilter } from '../../job';`. Delete the `SEED_JOBS` import, type `import { JobsApi } from '../../jobs-api';`.*
+The build is red now. It goes red a few more times in this Part, while a change is half typed, and it's green again once the listed steps are done. That's expected.
+
 7. *Replace the `jobs` signal with `protected readonly api = inject(JobsApi);` and `readonly jobs = this.api.jobs.value;`. Below `query`, type `readonly saveError = signal('');`.*
 
 `jobs` is now the resource's value signal. Everything that read `jobs()` before keeps working.
@@ -2163,6 +2174,8 @@ What it doesn't do is catch errors. If the API is down, the promise rejects. So 
 <!-- .element: class="fragment" -->
 
 Note:
+*Reset first: git restore db.json, and clear the job-tracker.filter key in localStorage (or use a fresh browser profile).*
+
 *Cut to the editor, `src/app/pages/job-add/job-add.ts`. Browser on `/jobs/new` on the right.*
 
 1. *Type `import { formatDate } from '@angular/common';`. Add `inject, signal` to the generated import: `import { Component, inject, signal } from '@angular/core';`.*
@@ -2175,25 +2188,25 @@ The initial values are just data, so I pasted them. The rules, I type.
 
 6. *Type the six `jobForm` lines from the slide: `readonly jobForm = form(this.model, (path) => {`, the four validator calls, `});`.*
 
+And the submit handler, before the template uses it.
+
+7. *Still in `job-add.ts`, type the twelve `onSubmit` lines from the slide.*
+
 Now the template.
 
-7. *Open `job-add.html`. Below the heading, paste the `<main class="mx-auto max-w-3xl px-6 pb-6">` and `</main>` wrapper from the Part 7 snippet.*
-8. *Inside `<main>`, type `<form class="grid gap-2" novalidate (submit)="onSubmit($event)">`.*
+8. *Open `job-add.html`. Below the heading, paste the `<main class="mx-auto max-w-3xl px-6 pb-6">` and `</main>` wrapper from the Part 7 snippet.*
+9. *Inside `<main>`, type `<form class="grid gap-2" novalidate (submit)="onSubmit($event)">`.*
 
 `novalidate` switches off the browser's own validation bubbles, so Signal Forms can show our messages instead.
 
-9. *Type the nine company field lines from the slide: `<label class="fieldset">`, the legend `<span>`, the `<input>` with `[formField]="jobForm.company"`, the `@if`, the `@for`, the error `<span>`, two closing `}`, `</label>`.*
-10. *Type the role field the same way, with `Role`, `data-testid="role-input"` and `jobForm.role` in place of the company names.*
-11. *Paste the Location, Status, Applied on and Notes fields from the Part 7 snippet.*
+10. *Type the nine company field lines from the slide: `<label class="fieldset">`, the legend `<span>`, the `<input>` with `[formField]="jobForm.company"`, the `@if`, the `@for`, the error `<span>`, two closing `}`, `</label>`.*
+11. *Type the role field the same way, with `Role`, `data-testid="role-input"` and `jobForm.role` in place of the company names.*
+12. *Paste the Location, Status, Applied on and Notes fields from the Part 7 snippet.*
 
 Same pattern four more times, so they're pasted. The status one is a `<select>` with a `@for` over the statuses, and `[formField]` works on it just the same.
 
-12. *Type the submit button, three lines: `<button class="btn btn-primary" data-testid="submit-button" [disabled]="jobForm().submitting()">`, `Save application`, `</button>`. Then `</form>`.*
-13. *Above the `<form>`, type the five `saveError()` lines: `@if (saveError()) {`, `<div role="alert" class="alert alert-warning mb-4" data-testid="save-error">`, `<span>{{ saveError() }}</span>`, `</div>`, `}`.*
-
-And the submit handler.
-
-14. *Back in `job-add.ts`, type the twelve `onSubmit` lines from the slide.*
+13. *Type the submit button, three lines: `<button class="btn btn-primary" data-testid="submit-button" [disabled]="jobForm().submitting()">`, `Save application`, `</button>`. Then `</form>`.*
+14. *Above the `<form>`, type the five `saveError()` lines: `@if (saveError()) {`, `<div role="alert" class="alert alert-warning mb-4" data-testid="save-error">`, `<span>{{ saveError() }}</span>`, `</div>`, `}`.*
 
 *In the browser, click Save application with the form empty.*
 
@@ -2312,7 +2325,7 @@ The middle column is what you write today. The right column is what you'll read 
 - **Testing:** the repository has unit tests for every Part (`npm test`) and an end-to-end test (`npm run e2e`). Read them
 <!-- .element: class="fragment" -->
 
-- **Custom directives and pipes, SSR, deployment, animations, Angular Material:** angular.dev, when you need them
+- **SSR, deployment, state management libraries, Angular Material, custom directives and pipes, animations:** angular.dev, when you need them
 <!-- .element: class="fragment" -->
 
 - **Signals in depth:** `linkedSignal`, `httpResource`, and Signal Forms each have a full video on this channel
@@ -2326,7 +2339,7 @@ Note:
 
 Testing. Every Part in the repository has unit tests, and there's one end-to-end test that clicks through the whole app. They're not typed in this video, but they're short, and reading them is a great way to see how the pieces get tested.
 
-Custom directives and pipes, server-side rendering, deployment, animations, Angular Material. All good, none of it day-one. The docs at angular.dev cover each one well, so learn them when a project needs them.
+Server-side rendering, deployment, state management libraries, Angular Material, custom directives and pipes, animations. All good, none of it day-one. The docs at angular.dev cover each one well, so learn them when a project needs them.
 
 *[CONFIRM]* If you want to go deeper on signals, I have full videos on `linkedSignal`, on `httpResource`, and on Signal Forms on this channel.
 
@@ -2398,7 +2411,7 @@ Once that clicks, modern Angular is a small framework.
 
 **Code for every Part:**<br/>
 link in the description<br/>
-`git checkout part-1` to `part-7`
+`git restore --source=part-N -- src`
 
 🌐 codewithahsan.dev<br/>
 🐦 @codewith_ahsan
@@ -2439,4 +2452,4 @@ That's it. You went from `ng new` to a routed app with a real API and a validate
 
 If this helped, like the video and subscribe, it genuinely helps the channel. Tell me in the comments which Part clicked for you, and which one you're going to watch again.
 
-The code for every Part is in the description. Go build something with it, and I'll see you in the next one.
+The code for every Part is in the description, and `git restore --source=part-N -- src` puts any Part's finished code into your branch. Go build something with it, and I'll see you in the next one.
