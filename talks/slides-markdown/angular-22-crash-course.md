@@ -936,7 +936,7 @@ The two type arguments are on purpose. Without them, TypeScript sees `() => null
     <button
       type="button"
       class="btn btn-sm capitalize"
-      [class.btn-active]="filter() === value"
+      [class.btn-primary]="filter() === value"
       [attr.data-testid]="'filter-' + value"
       (click)="filter.set(value)"
     >
@@ -953,7 +953,7 @@ And here's where it all meets. The filter buttons.
 
 One button per value in `filters`: all, applied, interview, offer, rejected. The Tailwind `capitalize` class makes them look like All, Applied, and so on.
 
-`[class.btn-active]` reads `filter()`. That read is the subscription. So when the filter changes, Angular re-checks this component's template, and leaves components that never read the filter alone.
+`[class.btn-primary]` reads `filter()`. That read is the subscription. So when the filter changes, Angular re-checks this component's template, and leaves components that never read the filter alone.
 
 `(click)` calls `filter.set(value)`. That's it. No manual refresh, no change detector, no subscription to clean up.
 
@@ -997,7 +997,7 @@ And look, the build breaks. The template still loops over `jobs` without calling
 7. *Then `filtered`: `readonly filtered = computed(() => {`, `const filter = this.filter();`, `return filter === 'all' ? this.jobs() : this.jobs().filter((job) => job.status === filter);`, `});`.*
 8. *Directly above `statusClass`, type `protected readonly filters = FILTERS;`.*
 9. *In `job-list.html`, paste the stats and filter wrappers from the Part 3 snippet in `snippets/`: `<div class="stats mb-4 w-full bg-base-200 shadow">`, `<div class="stat">`, `<div class="mb-4 flex flex-wrap gap-2">` and their closing tags, at the top of `<main>`.*
-10. *Inside the filter wrapper, type the 11 button lines from the slide: `@for (value of filters; track value) {`, `<button`, `type="button"`, `class="btn btn-sm capitalize"`, `[class.btn-active]="filter() === value"`, `[attr.data-testid]="'filter-' + value"`, `(click)="filter.set(value)"`, `>`, `{{ value }}`, `</button>`, `}`.*
+10. *Inside the filter wrapper, type the 11 button lines from the slide: `@for (value of filters; track value) {`, `<button`, `type="button"`, `class="btn btn-sm capitalize"`, `[class.btn-primary]="filter() === value"`, `[attr.data-testid]="'filter-' + value"`, `(click)="filter.set(value)"`, `>`, `{{ value }}`, `</button>`, `}`.*
 11. *Change the loop to `@for (job of filtered(); track job.id) {`.*
 
 *Click Interview in the browser.*
@@ -1484,12 +1484,12 @@ And in `app.html`, `<app-job-list />` becomes `<router-outlet />`. That's the sl
   <a
     class="btn btn-ghost"
     routerLink="/"
-    routerLinkActive="btn-active"
+    routerLinkActive="btn-primary"
     [routerLinkActiveOptions]="{ exact: true }"
   >
     Applications
   </a>
-  <a class="btn btn-ghost" routerLink="/jobs/new" routerLinkActive="btn-active">
+  <a class="btn btn-ghost" routerLink="/jobs/new" routerLinkActive="btn-primary">
     Add application
   </a>
 </nav>
@@ -1506,7 +1506,7 @@ And in `app.html`, `<app-job-list />` becomes `<router-outlet />`. That's the sl
 Note:
 In the header, two links. `routerLink` instead of `href`. The difference: `href` reloads the whole page, `routerLink` just swaps what's in the outlet. Your signals, your state, everything stays.
 
-`routerLinkActive` adds a class when that link's route is active. Here, daisyUI's `btn-active`.
+`routerLinkActive` adds a class when that link's route is active. Here, daisyUI's `btn-primary`.
 
 The `exact: true` on the home link matters. Without it, `/` counts as active on every page, because every URL starts with a slash.
 
