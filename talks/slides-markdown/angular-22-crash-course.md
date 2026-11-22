@@ -331,7 +331,7 @@ Now, I don't want you to watch me type CSS for ten minutes. So the course reposi
 
 5. *Open `src/styles.css`.*
 
-Tailwind, plus daisyUI with the synthwave theme. daisyUI gives us class names like `card`, `badge`, and `btn`, so the markup stays short.
+Tailwind, plus daisyUI with the dim theme. daisyUI gives us class names like `card`, `badge`, and `btn`, so the markup stays short.
 
 6. *Open `db.json`, scroll once, slowly.*
 
