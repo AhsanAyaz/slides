@@ -325,7 +325,7 @@ That's a fresh Angular app. It works, it's just empty.
 
 Now, I don't want you to watch me type CSS for ten minutes. So the course repository has a `start` branch with the styling and a tiny API already set up. Same app, same Angular version, a few extras.
 
-4. *Close the scratch folder. In the cloned course repository, run `git switch start`, then `npm install`, then `npm start`.*
+4. *Close the scratch folder. In the cloned course repository, run `git switch start`, then `npm install`, then `npm start`. Open `http://localhost:4200`: a small starter card on the dim theme.*
 
 `npm start` runs two things at once. The Angular dev server on port 4200, and json-server on port 3000, which turns `db.json` into a REST API.
 
@@ -333,7 +333,7 @@ Now, I don't want you to watch me type CSS for ten minutes. So the course reposi
 
 Tailwind, plus daisyUI with the dim theme. daisyUI gives us class names like `card`, `badge`, and `btn`, so the markup stays short.
 
-6. *Open `db.json`, scroll once, slowly.*
+6. *Open `db.json`. It is in the repository root, next to `package.json`, not in `src`. Scroll once, slowly.*
 
 Eight job applications. Fictional companies. This is what the API serves.
 
@@ -607,7 +607,7 @@ Note:
 That's a component. Now we put it on the page.
 
 2. *Open `src/app/app.ts`. Delete the `signal` and `RouterOutlet` imports and the `title` line. Type `import { Header } from './header/header';`, set `imports: [Header],` and leave `export class App {}`.*
-3. *Open `src/app/app.html`. Select all and delete the generated placeholder. Type `<app-header />`.*
+3. *Open `src/app/app.html`. Select all and delete the starter markup. Type `<app-header />`.*
 
 There's our header. Next, the list.
 
