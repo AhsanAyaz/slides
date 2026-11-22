@@ -663,7 +663,7 @@ But if some code changes `jobs` later, say it filters the list, or replaces it w
 
 Remember the zoneless slide from Part 1? There's no zone.js watching your code anymore, and components are OnPush by default. A plain property is just a variable. Angular has no idea you changed it.
 
-*Flip to the browser. In DevTools, select `app-job-list` in the Elements panel and run `ng.getComponent($0).jobs = []` in the console.*
+*Flip to the browser. In the DevTools console, run `ng.getComponent(document.querySelector('app-job-list')).jobs = []`. No element selection needed.*
 
 I just set `jobs` to an empty array. Eight cards, still on screen.
 
