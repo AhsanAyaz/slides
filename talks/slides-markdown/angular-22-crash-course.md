@@ -2331,7 +2331,7 @@ The middle column is what you write today. The right column is what you'll read 
 - **Signals in depth:** `linkedSignal`, `httpResource`, and Signal Forms each have a full video on this channel
 <!-- .element: class="fragment" -->
 
-- **The book:** [Mastering Angular Signals](https://leanpub.com/mastering-angular-signals/c/V22LAUNCH)
+- **The book:** [Mastering Angular Signals](https://leanpub.com/mastering-angular-signals/c/V22LAUNCH), the Angular v22 edition. Same APIs as this course, in depth, with one runnable app per chapter
 <!-- .element: class="fragment" -->
 
 Note:
@@ -2343,7 +2343,7 @@ Server-side rendering, deployment, state management libraries, Angular Material,
 
 *[CONFIRM]* If you want to go deeper on signals, I have full videos on `linkedSignal`, on `httpResource`, and on Signal Forms on this channel.
 
-And if you want all of it in one place, I wrote a book on it, Mastering Angular Signals, link in the description.
+And if you want all of it in one place, I wrote a book on it, Mastering Angular Signals. It's updated for Angular 22, so it uses the same APIs you just typed: signals, `computed`, `linkedSignal`, `httpResource`, Signal Forms, the `@Service` decorator. Where this course gave each of those ten minutes, the book gives each one a chapter, with a runnable app per chapter, plus testing, performance, and migrating an RxJS codebase, which we skipped today. Link in the description.
 
 --
 
