@@ -607,7 +607,7 @@ Note:
 That's a component. Now we put it on the page.
 
 2. *Open `src/app/app.ts`. Delete the `signal` and `RouterOutlet` imports and the `title` line. Type `import { Header } from './header/header';`, set `imports: [Header],` and leave `export class App {}`.*
-3. *Open `src/app/app.html`. Select all and delete the starter markup. Type `<app-header />`.*
+3. *Open `src/app/app.html`. Select all and delete the starter markup, including `<router-outlet />` at the bottom. Type `<app-header />`.*
 
 There's our header. Next, the list.
 
@@ -615,19 +615,19 @@ There's our header. Next, the list.
 
 `jobs` is just a property holding an array. Remember that, it matters at the end of this Part.
 
-5. *Create `src/app/pages/job-list/job-list.html`. Paste the card shell from the Part 2 snippet in `snippets/`: the `<main>`, the grid `<div>`, the `card-body`, flex and plain `<div>` wrappers, the `card-actions` `<div>`, and their closing tags.*
+5. *Create `src/app/pages/job-list/job-list.html`. Paste the card shell from the Part 2 snippet in `snippets/`: the `<main>`, the grid `<div>`, the `card-body`, flex and plain `<div>` wrappers, the `card-actions` `<div>`, and their closing tags. Do not save `job-list.html` until step 11: format on save would collapse the empty wrappers into one line.*
 
 That's styling only, so I pasted it. The parts that teach something, I type.
 
-6. *Type inside the grid: `@for (job of jobs; track job.id) {`, then `<article data-testid="job-card" class="card bg-base-200 shadow">`.*
+6. *Right below the grid `<div>`, above `card-body`: `@for (job of jobs; track job.id) {`, then `<article data-testid="job-card" class="card bg-base-200 shadow">`. Right below the closing `</div>` of `card-body`: `</article>`, then `}`.*
 
 The `data-testid` is there for the tests in the repository. You can ignore it.
 
-7. *Inside the plain `<div>`: `<h2 class="card-title">{{ job.company }}</h2>`, `<p>{{ job.role }}</p>`, and the `<p class="text-sm opacity-70">` holding `{{ job.location }}, applied {{ job.appliedOn | date: 'mediumDate' }}`.*
-8. *After that `<div>`: `<span class="badge" [class]="statusClass[job.status]">{{ job.status }}</span>`.*
+7. *Inside the plain `<div>`: `<h2 class="card-title">{{ job.company }}</h2>`, `<p>{{ job.role }}</p>`, and a `<p class="text-sm opacity-70">` with `{{ job.location }}, applied {{ job.appliedOn | date: 'mediumDate' }}` inside it.*
+8. *After that `<div>`, still inside the flex `<div>`: `<span class="badge" [class]="statusClass[job.status]">{{ job.status }}</span>`.*
 9. *After the flex `<div>`: `@if (job.notes) {`, `<p class="text-sm italic">{{ job.notes }}</p>`, `}`.*
 10. *Inside `card-actions`: `<button type="button" class="btn btn-sm btn-ghost" (click)="logJob(job)">Log</button>`.*
-11. *Close with `</article>`, then `} @empty {`, `<p class="text-center opacity-70">No applications yet</p>`, `}`.*
+11. *Change the `}` below `</article>` to `} @empty {`, then `<p class="text-center opacity-70">No applications yet</p>` and `}`. Now save.*
 12. *Open `app.ts` again. Type `import { JobList } from './pages/job-list/job-list';` and change the array to `imports: [Header, JobList],`. In `app.html`, add `<app-job-list />` below the header.*
 
 Eight cards. Company, role, a formatted date, and a colored badge per status.
@@ -996,9 +996,9 @@ And look, the build breaks. The template still loops over `jobs` without calling
 6. *In the class, below `jobs`: `readonly filter = signal<StatusFilter>(savedFilter());`.*
 7. *Then `filtered`: `readonly filtered = computed(() => {`, `const filter = this.filter();`, `return filter === 'all' ? this.jobs() : this.jobs().filter((job) => job.status === filter);`, `});`.*
 8. *Directly above `statusClass`, type `protected readonly filters = FILTERS;`.*
-9. *In `job-list.html`, paste the stats and filter wrappers from the Part 3 snippet in `snippets/`: `<div class="stats mb-4 w-full bg-base-200 shadow">`, `<div class="stat">`, `<div class="mb-4 flex flex-wrap gap-2">` and their closing tags, at the top of `<main>`.*
+9. *In `job-list.html`, paste the stats and filter wrappers from the Part 3 snippet in `snippets/`: `<div class="stats mb-4 w-full bg-base-200 shadow">`, `<div class="stat">`, `<div class="mb-4 flex flex-wrap gap-2">` and their closing tags, between `<main>` and the grid `<div>`, then one empty line above the grid. Do not save with formatting until step 14: format on save would collapse the empty `stat` wrapper.*
 10. *Inside the filter wrapper, type the 11 button lines from the slide: `@for (value of filters; track value) {`, `<button`, `type="button"`, `class="btn btn-sm capitalize"`, `[class.btn-primary]="filter() === value"`, `[attr.data-testid]="'filter-' + value"`, `(click)="filter.set(value)"`, `>`, `{{ value }}`, `</button>`, `}`.*
-11. *Change the loop to `@for (job of filtered(); track job.id) {`.*
+11. *Change the loop to `@for (job of filtered(); track job.id) {`. Save with File: Save without Formatting (`Ctrl+K S`), because the `stat` wrapper is still empty.*
 
 *Click Interview in the browser.*
 
@@ -1008,7 +1008,7 @@ Next, the counts.
 
 12. *In `job-list.ts`, below `filtered`, type the seven `counts` lines from the slide.*
 13. *Below `filters`, type `protected readonly statuses = JOB_STATUSES;`.*
-14. *In the stats wrapper in `job-list.html`, type `@for (status of statuses; track status) {` around the pasted `<div class="stat">`, then inside it `<div class="stat-title capitalize">{{ status }}</div>` and `<div class="stat-value" [attr.data-testid]="'count-' + status">{{ counts()[status] }}</div>`, and close with `}`.*
+14. *In the stats wrapper in `job-list.html`, right above the pasted `<div class="stat">`, type `@for (status of statuses; track status) {`. Inside it: `<div class="stat-title capitalize">{{ status }}</div>` and `<div class="stat-value" [attr.data-testid]="'count-' + status">{{ counts()[status] }}</div>`. Right below its `</div>`: `}`. Now save normally.*
 
 Applied 3, interview 2, offer 1, rejected 2. And clicking a filter doesn't touch these, because `counts` never read the filter.
 
@@ -1024,7 +1024,7 @@ Last one, the highlight.
 
 16. *Below `counts`, above the effect, type the four `highlightedId` lines: `readonly highlightedId = linkedSignal<StatusFilter, string | null>({`, `source: this.filter,`, `computation: () => null,`, `});`.*
 17. *In `job-list.html`, replace the single-line `<article ...>` with the six lines from the slide: `<article`, `data-testid="job-card"`, `class="card cursor-pointer bg-base-200 shadow ring-primary"`, `[class.ring-2]="job.id === highlightedId()"`, `(click)="highlightedId.set(job.id)"`, `>`.*
-18. *Replace the `@empty` body with: `@if (jobs().length === 0) {`, `<p class="text-center opacity-70">No applications yet</p>`, `} @else {`, `<p class="text-center opacity-70">No applications match this filter</p>`, `}`.*
+18. *Replace the `@empty` body with: `@if (jobs().length === 0) {`, `<p class="text-center opacity-70">No applications yet</p>`, `} @else {`, `<p class="text-center opacity-70">No applications match this filter</p>`, `}`. Save.*
 
 *Click All, click a card to highlight it, then click Applied.*
 
@@ -1308,7 +1308,7 @@ Note:
 The card first.
 
 4. *Add `input, output` to the generated import: `import { Component, input, output } from '@angular/core';`. Type `import { JOB_STATUSES, Job, JobStatus } from '../job';`.*
-5. *Cut the `DatePipe` import and the `statusClass` map out of `job-list.ts` and paste them into `job-card.ts`. Change `imports: []` to `imports: [DatePipe],`.*
+5. *Cut the `DatePipe` import and the `statusClass` map out of `job-list.ts` and paste them into `job-card.ts`: the import as the first line, the map between the braces of `export class JobCard {}`. Change `imports: []` to `imports: [DatePipe],`.*
 
 The build is red now, and it stays red until step 12, while the card is half moved. That's expected, so keep going.
 
@@ -1316,7 +1316,7 @@ The build is red now, and it stays red until step 12, while the card is half mov
 
 Now the markup.
 
-7. *In `job-list.html`, cut the whole `<article>` block, from `<article` to `</article>`. In `job-card.html`, replace `<p>job-card works!</p>` with it.*
+7. *In `job-list.html`, cut the whole lines of the `<article>` block, from the `<article` line to the `</article>` line. In `job-card.html`, select the `<p>job-card works!</p>` line and paste over it. Save `job-card.html`, so the pasted lines move to the left edge.*
 8. *Change the highlight line to `[class.ring-2]="highlighted()"` and the click to `(click)="picked.emit()"`.*
 9. *Change `job.` to `job().` on the six data lines: company, role, location and date, the badge, the `@if (job().notes)`, and the notes paragraph.*
 10. *Replace the Log button with the ten `<select>` lines from the slide: `<select`, `#select`, `data-testid="status-select"`, `class="select select-sm w-auto"`, `(change)="statusChange.emit(statuses[select.selectedIndex])"`, `>`, the `@for (status of statuses; track status) {`, the `<option [value]="status" [selected]="status === job().status">{{ status }}</option>`, `}`, `</select>`.*
@@ -1324,7 +1324,7 @@ Now the markup.
 Back to the list, and the card goes where the article was.
 
 11. *In `job-list.html`, inside the `@for`, type the six `<app-job-card` lines from the slide.*
-12. *In `job-list.ts`, type `import { JobCard } from '../../job-card/job-card';`, set `imports: [JobCard],`, and delete `logJob`. Keep `statuses` for now, the inline stats still use it. Type `updateStatus(id: string, status: JobStatus): void {`, `this.jobs.update((jobs) => jobs.map((job) => (job.id === id ? { ...job, status } : job)));`, `}`.*
+12. *In `job-list.ts`, below the `../../job` import, type `import { JobCard } from '../../job-card/job-card';`, change `imports: [DatePipe],` to `imports: [JobCard],`, and delete `logJob`. Keep `statuses` for now, the inline stats still use it. Type `updateStatus(id: string, status: JobStatus): void {`, `this.jobs.update((jobs) => jobs.map((job) => (job.id === id ? { ...job, status } : job)));`, `}`.*
 
 *In the browser, click All first, so every card is visible. Then change Northwind Robotics from applied to interview.*
 
@@ -1335,8 +1335,8 @@ Clicking the dropdown also highlights the card, because the click bubbles up and
 Now the search box.
 
 13. *Open `src/app/search-box/search-box.ts`. Add `model` to the import. Replace the generated template with the backticks and the nine `<input>` lines from the slide. In the class, type `readonly query = model('');`.*
-14. *In `job-list.ts`: `import { SearchBox } from '../../search-box/search-box';`, add `SearchBox` to `imports`, type `readonly query = signal('');` below `filter`.*
-15. *Replace the body of `filtered` with the six lines from the slide: the `query` line and the `return this.jobs().filter(` with both conditions.*
+14. *In `job-list.ts`, below the `JobCard` import: `import { SearchBox } from '../../search-box/search-box';`, add `SearchBox` to `imports`, type `readonly query = signal('');` below `filter`.*
+15. *In `filtered`, keep `const filter = this.filter();` and replace the `return` line with the six lines from the slide: the `query` line and the `return this.jobs().filter(` with both conditions.*
 16. *In `job-list.html`, below the stats markup, type `<app-search-box [(query)]="query" />`.*
 
 *Type "blue" in the search box.*
@@ -1346,7 +1346,7 @@ One card, Bluefern. Clear it, all eight.
 The stats bar is the same `input.required` pattern as the card, so I'm pasting it.
 
 17. *Paste the whole `stats-bar.ts` from the Part 4 snippet in `snippets/` over the generated file.*
-18. *In `job-list.html`, delete the inline stats markup and type `<app-stats-bar [counts]="counts()" />`. In `job-list.ts`, delete `protected readonly statuses = JOB_STATUSES;`, type the `StatsBar` import and make it `imports: [JobCard, SearchBox, StatsBar],`.*
+18. *In `job-list.html`, delete the inline stats markup and type `<app-stats-bar [counts]="counts()" />`. In `job-list.ts`, delete `protected readonly statuses = JOB_STATUSES;`, type the `StatsBar` import below the `seed-jobs` import and make it `imports: [JobCard, SearchBox, StatsBar],`.*
 
 Same screen as before, just three components now instead of one big template.
 
@@ -1579,8 +1579,8 @@ Note:
 Routes first.
 
 3. *Open `src/app/app.routes.ts`. Type `import { JobList } from './pages/job-list/job-list';`, open the array, and type the four routes from the slide: the `''` route, the `jobs/new` and `jobs/:id` routes with `loadComponent`, and `{ path: '**', redirectTo: '' },`, then `];`.*
-4. *Open `src/app/app.config.ts`. Add `withComponentInputBinding` to the router import and change the provider to `provideRouter(routes, withComponentInputBinding()),`.*
-5. *Open `src/app/app.ts`. Replace the `JobList` import with `import { RouterOutlet } from '@angular/router';` and set `imports: [Header, RouterOutlet],`.*
+4. *Open `src/app/app.config.ts`. Add `withComponentInputBinding` to the router import and change the provider to `provideRouter(routes, withComponentInputBinding()),`. When you save, format on save also adds a comma after the `]`.*
+5. *Open `src/app/app.ts`. Delete the `JobList` import. Above the `Header` import, type `import { RouterOutlet } from '@angular/router';`, and set `imports: [Header, RouterOutlet],`.*
 6. *Open `src/app/app.html`. Replace `<app-job-list />` with `<router-outlet />`.*
 
 Same screen. But now the list is there because the URL is `/`, not because we hardcoded it.
@@ -1597,17 +1597,17 @@ Now the detail page.
 
 10. *Open `src/app/pages/job-detail/job-detail.ts`. Add `computed, input` to the generated import. Type the `DatePipe`, `RouterLink`, `JobStatus` and `SEED_JOBS` imports. Set `imports: [DatePipe, RouterLink],`.*
 11. *In the class, type `readonly id = input.required<string>();` and `readonly job = computed(() => SEED_JOBS.find((job) => job.id === this.id()));`.*
-12. *Paste the `statusClass` map from the Part 5 snippet in `snippets/` below them.*
-13. *Open `job-detail.html`. Replace the generated `<p>` with the `<main class="mx-auto max-w-3xl p-6">` wrapper and the `<article>` display block from the Part 5 snippet.*
+12. *Below them, leave one empty line, then paste the `statusClass` map from the Part 5 snippet in `snippets/`.*
+13. *Open `job-detail.html`. Replace the generated `<p>` with the `<main class="mx-auto max-w-3xl p-6">` wrapper and the `<article>` display block from the Part 5 snippet. Do not save yet.*
 
 The display block is the same interpolation, date pipe and class binding we typed in Part 2, so I pasted it. The routing parts I type.
 
-14. *Above the pasted `<article>`, type `@if (job(); as found) {`. Below it, type `} @else {`, `<p>Application not found</p>`, `}`, then `<a class="btn mt-4" routerLink="/">Back to list</a>` before `</main>`.*
+14. *Above the pasted `<article>`, type `@if (job(); as found) {`. Below it, type `} @else {`, `<p>Application not found</p>`, `}`, then `<a class="btn mt-4" routerLink="/">Back to list</a>` before `</main>`. Now save.*
 
 And the card needs the link.
 
 15. *Open `src/app/job-card/job-card.ts`. Type `import { RouterLink } from '@angular/router';` and set `imports: [DatePipe, RouterLink],`.*
-16. *In `job-card.html`, wrap the company in `<a data-testid="job-link" class="link link-hover" [routerLink]="['/jobs', job().id]">` and `</a>`.*
+16. *In `job-card.html`, wrap the company in `<a data-testid="job-link" class="link link-hover" [routerLink]="['/jobs', job().id]">` and `</a>`, each on its own line inside the `<h2>`, with `{{ job().company }}` on the line between them.*
 
 *Open DevTools, Network tab, filter to JS. Click Bluefern Analytics.*
 
@@ -1915,13 +1915,13 @@ Note:
 *Switch to the editor. Open `src/app/jobs-api.ts`.*
 
 2. *Type `import { HttpClient, httpResource } from '@angular/common/http';`. Add `inject` to the generated import: `import { inject, Service } from '@angular/core';`. Type `import { firstValueFrom } from 'rxjs';` and `import { API_URL, Job, JobStatus, NewJob } from './job';`.*
-3. *In the class, type `private readonly http = inject(HttpClient);` and `` readonly jobs = httpResource<Job[]>(() => `${API_URL}/jobs`, { defaultValue: [] }); ``.*
+3. *The generated class is one line, `export class JobsApi {}`: put the cursor between the braces and press Enter. In the class, type `private readonly http = inject(HttpClient);` and `` readonly jobs = httpResource<Job[]>(() => `${API_URL}/jobs`, { defaultValue: [] }); ``.*
 4. *Type the three `job()` lines: `job(id: () => string) {`, `` return httpResource<Job>(() => `${API_URL}/jobs/${id()}`); ``, `}`.*
 5. *Type the five `add()` lines and the five `updateStatus()` lines from the slide.*
 
 That's the whole service. Now the list uses it.
 
-6. *Open `src/app/pages/job-list/job-list.ts`. Add `inject` to the core import. Change the job import to `import { JOB_STATUSES, JobStatus, StatusFilter } from '../../job';`. Delete the `SEED_JOBS` import, type `import { JobsApi } from '../../jobs-api';`.*
+6. *Open `src/app/pages/job-list/job-list.ts`. Add `inject` to the core import. Change the job import to `import { JOB_STATUSES, JobStatus, StatusFilter } from '../../job';`. Delete the `SEED_JOBS` import. Below the `JobCard` import, type `import { JobsApi } from '../../jobs-api';`.*
 The build is red now. It goes red a few more times in this Part, while a change is half typed, and it's green again once the listed steps are done. That's expected.
 
 7. *Replace the `jobs` signal with `protected readonly api = inject(JobsApi);` and `readonly jobs = this.api.jobs.value;`. Below `query`, type `readonly saveError = signal('');`.*
@@ -1930,10 +1930,10 @@ The build is red now. It goes red a few more times in this Part, while a change 
 
 8. *In `filtered`, type `const jobs = this.api.jobs.hasValue() ? this.jobs() : [];` below the `query` line, and change `return this.jobs().filter(` to `return jobs.filter(`.*
 9. *In `counts`, type the same `hasValue()` line below the `counts` record, and change the loop to `for (const job of jobs) {`.*
-10. *Replace `updateStatus` with the seven lines from the slide: `async updateStatus(id: string, status: JobStatus): Promise<void> {`, `this.saveError.set('');`, `try {`, `await this.api.updateStatus(id, status);`, `} catch {`, `this.saveError.set('Could not save the change. Is the API running?');`, `}`, then the closing `}`.*
-11. *Open `job-list.html`. At the top of `<main>`, type `@if (api.jobs.status() === 'loading') {`, `<p class="text-center opacity-70">Loading applications</p>`, `} @else if (api.jobs.error()) {`, `<div role="alert" class="alert alert-error">`, the `<span>Could not reach the API. Run <code>npm start</code> and reload the page.</span>`, `</div>`, then `} @else {`.*
-12. *Inside the `@else`, type the five `saveError()` lines from the slide: `@if (saveError()) {`, the `<div role="alert" class="alert alert-warning mb-4" data-testid="save-error">`, `<span>{{ saveError() }}</span>`, `</div>`, `}`.*
-13. *Close the `@else` with `}` before `</main>`. Let the editor re-indent the existing stats bar, search box, filter buttons and grid.*
+10. *Replace `updateStatus` with the seven lines from the slide, keeping its closing `}`: `async updateStatus(id: string, status: JobStatus): Promise<void> {`, `this.saveError.set('');`, `try {`, `await this.api.updateStatus(id, status);`, `} catch {`, `this.saveError.set('Could not save the change. Is the API running?');`, `}`.*
+11. *Open `job-list.html`. At the top of `<main>`, type `@if (api.jobs.status() === 'loading') {`, `<p class="text-center opacity-70">Loading applications</p>`, `} @else if (api.jobs.error()) {`, `<div role="alert" class="alert alert-error">`, the `<span>Could not reach the API. Run <code>npm start</code> and reload the page.</span>`, `</div>`, then `} @else {`. Right above `</main>`, type the `}` that closes the `@else`. Do not save yet.*
+12. *Inside the `@else`, type the five `saveError()` lines from the slide: `@if (saveError()) {`, the `<div role="alert" class="alert alert-warning mb-4" data-testid="save-error">`, `<span>{{ saveError() }}</span>`, `</div>`, `}`, then one empty line. Now save.*
+13. *Look at the result of the save: the editor re-indented the existing stats bar, search box, filter buttons and grid, inside the `@else`.*
 
 *Open DevTools, Network tab, filter to Fetch/XHR. Reload.*
 
@@ -1951,7 +1951,7 @@ Now the detail page.
 
 14. *Open `src/app/pages/job-detail/job-detail.ts`. Change the core import to `import { Component, inject, input } from '@angular/core';`. Delete the `SEED_JOBS` import, type `import { JobsApi } from '../../jobs-api';`.*
 15. *Replace the `computed` lookup with `readonly job = inject(JobsApi).job(this.id);`.*
-16. *Open `job-detail.html`. Replace `@if (job(); as found) {` with `@if (job.isLoading()) {`, `<p>Loading application</p>`, `} @else if (job.error()) {`, move `<p>Application not found</p>` up here, then `} @else if (job.value(); as found) {`. Delete the old `} @else {` branch and keep one closing `}`.*
+16. *Open `job-detail.html`. First, at the bottom, cut `<p>Application not found</p>` and delete the `} @else {` line above it, keeping one closing `}`. Then replace `@if (job(); as found) {` with `@if (job.isLoading()) {`, `<p>Loading application</p>`, `} @else if (job.error()) {`, paste `<p>Application not found</p>`, then `} @else if (job.value(); as found) {`. Save.*
 17. *Delete `src/app/seed-jobs.ts`. Nothing imports it anymore.*
 
 *Click Mossbyte Games.*
@@ -2182,7 +2182,7 @@ Note:
 2. *Type `import { form, FormField, minLength, required, submit } from '@angular/forms/signals';`, `import { Router } from '@angular/router';`, `import { JOB_STATUSES, NewJob } from '../../job';`, `import { JobsApi } from '../../jobs-api';`.*
 3. *Change `imports: []` to `imports: [FormField],`.*
 4. *In the class, type `private readonly api = inject(JobsApi);`, `private readonly router = inject(Router);`, `protected readonly statuses = JOB_STATUSES;`, `readonly saveError = signal('');`.*
-5. *Type `readonly model = signal<NewJob>({`, then paste the six properties from the Part 7 snippet in `snippets/`, from `company: '',` to `notes: '',`, then type `});`.*
+5. *Type `readonly model = signal<NewJob>({` and let the editor close it to `});`. Press Enter between the braces and paste the six properties from `snippets/part-7-job-add-model.ts`, from `company: '',` to `notes: '',`. Do not save before the paste: format on save would collapse the empty object.*
 
 The initial values are just data, so I pasted them. The rules, I type.
 
@@ -2194,19 +2194,19 @@ And the submit handler, before the template uses it.
 
 Now the template.
 
-8. *Open `job-add.html`. Below the heading, paste the `<main class="mx-auto max-w-3xl px-6 pb-6">` and `</main>` wrapper from the Part 7 snippet.*
-9. *Inside `<main>`, type `<form class="grid gap-2" novalidate (submit)="onSubmit($event)">`.*
+8. *Open `job-add.html`. Below the heading, leave one empty line, then paste the `<main class="mx-auto max-w-3xl px-6 pb-6">` and `</main>` wrapper from `snippets/part-7-job-add-main.html`. Do not save `job-add.html` until step 14.*
+9. *Inside `<main>`, type `<form class="grid gap-2" novalidate (submit)="onSubmit($event)">` and the `</form>` below it (the editor adds it for you).*
 
 `novalidate` switches off the browser's own validation bubbles, so Signal Forms can show our messages instead.
 
 10. *Type the nine company field lines from the slide: `<label class="fieldset">`, the legend `<span>`, the `<input>` with `[formField]="jobForm.company"`, the `@if`, the `@for`, the error `<span>`, two closing `}`, `</label>`.*
 11. *Type the role field the same way, with `Role`, `data-testid="role-input"` and `jobForm.role` in place of the company names.*
-12. *Paste the Location, Status, Applied on and Notes fields from the Part 7 snippet.*
+12. *Below the Role field, after one empty line, paste the Location, Status, Applied on and Notes fields from `snippets/part-7-job-add-fields.html`.*
 
 Same pattern four more times, so they're pasted. The status one is a `<select>` with a `@for` over the statuses, and `[formField]` works on it just the same.
 
-13. *Type the submit button, three lines: `<button class="btn btn-primary" data-testid="submit-button" [disabled]="jobForm().submitting()">`, `Save application`, `</button>`. Then `</form>`.*
-14. *Above the `<form>`, type the five `saveError()` lines: `@if (saveError()) {`, `<div role="alert" class="alert alert-warning mb-4" data-testid="save-error">`, `<span>{{ saveError() }}</span>`, `</div>`, `}`.*
+13. *Type the submit button, three lines: `<button class="btn btn-primary" data-testid="submit-button" [disabled]="jobForm().submitting()">`, `Save application`, `</button>`, after one empty line. `</form>` is already there from step 9.*
+14. *Inside `<main>`, between `<main ...>` and `<form ...>`, type the five `saveError()` lines and one empty line, then save: `@if (saveError()) {`, `<div role="alert" class="alert alert-warning mb-4" data-testid="save-error">`, `<span>{{ saveError() }}</span>`, `</div>`, `}`.*
 
 *In the browser, click Save application with the form empty.*
 
