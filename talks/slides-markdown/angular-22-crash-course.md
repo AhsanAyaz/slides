@@ -103,7 +103,7 @@ Chapters are in the description. If you're new to Angular, go in order.
 
 <!-- .element: class="fragment" -->
 
-<small>Fell behind? Every Part ends on a git tag: `git restore --source=part-3 -- src`</small>
+<small>Fell behind? Parts 2 to 7 end on git tags: `git restore --source=part-3 -- src`</small>
 
 <!-- .element: class="fragment" -->
 
@@ -114,7 +114,7 @@ Many of you will land in a codebase older than this video. So each Part ends wit
 
 You need Node.js: 22.22.3 or later on the 22 line, 24.15 or later on 24, or 26 and up. Check with `node --version`. Plus Git and an editor, I'm using VS Code.
 
-The repository is in the description. Clone it, switch to the `start` branch, and build along. Every Part ends on a git tag, `part-1` to `part-7`. Fall behind, and from the repository root, on your own branch, run `git restore --source=part-N -- src`. It replaces the `src` folder with the finished state of Part N and keeps you on your branch, with `snippets/` still there. Your own changes in `src` are overwritten, so commit first if you want to keep them. If you have an AI coding agent open in the repository, you can also just tell it "run step N".
+The repository is in the description. Clone it, switch to the `start` branch, and build along. Part 1 ends on the `start` branch itself, and Parts 2 to 7 each end on a git tag, `part-2` to `part-7`. Fall behind, and from the repository root, on your own branch, run `git restore --source=part-N -- src`. It replaces the `src` folder with the finished state of Part N and keeps you on your branch, with `snippets/` still there. Your own changes in `src` are overwritten, so commit first if you want to keep them. If you have an AI coding agent open in the repository, you can also just tell it "run step N".
 
 ---
 
@@ -379,7 +379,7 @@ A `Job` has an id, company, role, location, status, the date you applied, and no
 
 And `seed-jobs.ts` exports the same eight jobs as `db.json`, as a TypeScript array. That's our data until Part 6.
 
-*Tag reminder for viewers: this state is `part-1`.*
+*Reminder for viewers: this state is the `start` branch. Tag `part-1` is the plain `ng new` app, before `job.ts` and `seed-jobs.ts`.*
 
 That's setup done. Let's build a component.
 
